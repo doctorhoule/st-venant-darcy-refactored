@@ -10,7 +10,7 @@ jobs:
         with:
           python-version: "3.11"
       - run: pip install numpy matplotlib
-      - run: python sw_regression_battery.py st-venant_1D_V0.2.X.py
-      
+      - run: python sw_regression_battery.py st-venant_darcy_1D_V0.3.X.py
+
 
 

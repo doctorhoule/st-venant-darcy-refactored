@@ -34,6 +34,12 @@ CONFIGS = {
 }
 
 def run_one(model_path, name, spec):
+    # rend la batterie lancable DEPUIS N'IMPORTE OU : le dossier du
+    # modele est injecte en TETE de sys.path (les modules locaux du
+    # point d'entree resolvent quelle que soit la cwd de lancement).
+    _model_dir = os.path.dirname(os.path.abspath(model_path))
+    if _model_dir not in sys.path:
+        sys.path.insert(0, _model_dir)
     src = open(model_path).read()
     anchor = "_T_SIM1 = time.perf_counter()"
     inject = """import hashlib as _hl
@@ -112,3 +118,4 @@ def main():
 
 if __name__ == "__main__":
     sys.exit(main())
+    

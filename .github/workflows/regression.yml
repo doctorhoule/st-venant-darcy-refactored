@@ -13,6 +13,3 @@ jobs:
       - run: python test/sw_regression_battery.py src/st-venant_darcy_1D_V0.3.X.py
 
 
-
-
-

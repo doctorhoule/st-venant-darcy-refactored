@@ -10,6 +10,9 @@ jobs:
         with:
           python-version: "3.11"
       - run: pip install numpy matplotlib
-      - run: python test/sw_regression_battery.py src/st-venant_darcy_1D_V0.3.X.py
-
+      - run: python test/sw_regression_battery.py \
+                    monolith/st-venant_1D_V0.2.X.py \
+                    src/st-venant_darcy_1D_V0.3.X.py \
+                    --rtol 1e-7 \
+                    --atol 1e-9
 
